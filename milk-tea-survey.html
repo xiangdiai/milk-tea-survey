@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大学生奶茶消费偏好调研报告</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #FF8C42;
+            --primary-pink: #FF6B9D;
+            --primary-brown: #8B5A2B;
+            --light-cream: #FFF8F0;
+            --light-pink: #FFE4EC;
+            --light-orange: #FFE8D6;
+            --text-dark: #333333;
+            --text-gray: #666666;
+            --white: #FFFFFF;
+            --gradient-bg: linear-gradient(135deg, #FFF8F0 0%, #FFE4EC 50%, #FFE8D6 100%);
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: var(--gradient-bg);
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary-orange) 0%, var(--primary-pink) 100%);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: "🧋";
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--primary-pink) 100%);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner h1 {
+            font-size: 48px;
+            color: var(--white);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .banner p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .banner-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: var(--white);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.15);
+        }
+
+        .card-title {
+            font-size: 28px;
+            color: var(--primary-brown);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-title::before {
+            content: "";
+            width: 6px;
+            height: 30px;
+            background: linear-gradient(180deg, var(--primary-orange), var(--primary-pink));
+            border-radius: 3px;
+        }
+
+        .card-content {
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        /* 调研背景 */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .intro-item {
+            background: linear-gradient(135deg, var(--light-cream), var(--light-pink));
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .intro-item-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .intro-item h3 {
+            color: var(--primary-brown);
+            margin-bottom: 10px;
+        }
+
+        /* 数据图表区 */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .chart-container {
+            background: linear-gradient(135deg, var(--light-cream), var(--white));
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .chart-title {
+            font-size: 20px;
+            color: var(--primary-brown);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            margin: 0 auto;
+        }
+
+        /* 数据详情表格 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .data-table th {
+            background: linear-gradient(90deg, var(--primary-orange), var(--primary-pink));
+            color: var(--white);
+            padding: 15px;
+            text-align: left;
+        }
+
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: var(--light-cream);
+        }
+
+        .data-table tr:hover {
+            background: var(--light-pink);
+        }
+
+        /* 结论建议 */
+        .conclusion-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .conclusion-list li {
+            padding: 20px;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--light-cream), var(--light-pink));
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-orange);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .conclusion-list li::before {
+            content: "✓";
+            background: var(--primary-orange);
+            color: var(--white);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: linear-gradient(90deg, var(--primary-brown), #6B4423);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .banner h1 {
+                font-size: 32px;
+            }
+
+            .banner-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 25px;
+            }
+        }
+
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">奶茶调研</div>
+            <ul class="nav-links">
+                <li><a href="#intro">调研背景</a></li>
+                <li><a href="#method">调研方法</a></li>
+                <li><a href="#taste">口味偏好</a></li>
+                <li><a href="#brand">品牌偏好</a></li>
+                <li><a href="#price">价格分析</a></li>
+                <li><a href="#conclusion">结论建议</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Banner -->
+    <header class="banner">
+        <div class="banner-content">
+            <h1>大学生奶茶消费偏好调研报告</h1>
+            <p>深入了解当代大学生的奶茶消费习惯与偏好趋势，为奶茶行业提供数据支撑</p>
+            <div class="banner-stats">
+                <div class="stat-item">
+                    <span class="stat-number">520</span>
+                    <span class="stat-label">有效问卷</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">15</span>
+                    <span class="stat-label">所高校</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">89%</span>
+                    <span class="stat-label">奶茶消费率</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 调研背景 -->
+        <section class="card" id="intro">
+            <h2 class="card-title">调研背景</h2>
+            <div class="card-content">
+                <p style="margin-bottom: 20px;">近年来，新式茶饮行业蓬勃发展，奶茶已成为大学生群体中最受欢迎的饮品之一。为了深入了解当代大学生的奶茶消费行为、偏好特征及消费趋势，我们开展了本次调研。</p>
+                <div class="intro-grid">
+                    <div class="intro-item">
+                        <div class="intro-item-icon">📊</div>
+                        <h3>市场规模</h3>
+                        <p>2024年中国新式茶饮市场规模突破3000亿元</p>
+                    </div>
+                    <div class="intro-item">
+                        <div class="intro-item-icon">🎓</div>
+                        <h3>目标群体</h3>
+                        <p>18-25岁大学生是奶茶消费主力军</p>
+                    </div>
+                    <div class="intro-item">
+                        <div class="intro-item-icon">🔍</div>
+                        <h3>研究目的</h3>
+                        <p>探索消费偏好，分析消费行为特征</p>
+                    </div>
+                    <div class="intro-item">
+                        <div class="intro-item-icon">💡</div>
+                        <h3>应用价值</h3>
+                        <p>为品牌营销和产品开发提供参考</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 调研方法 -->
+        <section class="card" id="method">
+            <h2 class="card-title">调研方法</h2>
+            <div class="card-content">
+                <table class="data-table">
+                    <tr>
+                        <th>项目</th>
+                        <th>内容</th>
+                    </tr>
+                    <tr>
+                        <td><strong>调研时间</strong></td>
+                        <td>2024年10月 - 11月</td>
+                    </tr>
+                    <tr>
+                        <td><strong>调研对象</strong></td>
+                        <td>全国15所高校在校大学生（本科及研究生）</td>
+                    </tr>
+                    <tr>
+                        <td><strong>样本量</strong></td>
+                        <td>发放问卷600份，回收有效问卷520份，有效率86.7%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>调研方式</strong></td>
+                        <td>线上问卷（问卷星）+ 线下访谈</td>
+                    </tr>
+                    <tr>
+                        <td><strong>分析方法</strong></td>
+                        <td>描述性统计、交叉分析、图表可视化</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- 口味偏好 -->
+        <section class="card" id="taste">
+            <h2 class="card-title">口味偏好分析</h2>
+            <div class="card-content">
+                <p style="margin-bottom: 20px;">调研结果显示，大学生对奶茶口味有着明确的偏好，水果茶和经典奶茶是最受欢迎的两大品类。</p>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3 class="chart-title">奶茶口味偏好分布</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="tasteChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3 class="chart-title">甜度偏好选择</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="sugarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <table class="data-table" style="margin-top: 30px;">
+                    <tr>
+                        <th>口味类型</th>
+                        <th>偏好比例</th>
+                        <th>主要特点</th>
+                    </tr>
+                    <tr>
+                        <td>水果茶系列</td>
+                        <td>32.5%</td>
+                        <td>清爽解腻，适合夏季，女性偏好度高</td>
+                    </tr>
+                    <tr>
+                        <td>经典奶茶</td>
+                        <td>28.3%</td>
+                        <td>珍珠奶茶、布丁奶茶等传统口味</td>
+                    </tr>
+                    <tr>
+                        <td>芝士奶盖茶</td>
+                        <td>18.7%</td>
+                        <td>咸甜口感，层次丰富，溢价能力强</td>
+                    </tr>
+                    <tr>
+                        <td>纯茶系列</td>
+                        <td>12.4%</td>
+                        <td>健康低糖，男性偏好度相对较高</td>
+                    </tr>
+                    <tr>
+                        <td>其他创新口味</td>
+                        <td>8.1%</td>
+                        <td>季节限定、联名款等特殊产品</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- 品牌偏好 -->
+        <section class="card" id="brand">
+            <h2 class="card-title">品牌偏好分析</h2>
+            <div class="card-content">
+                <p style="margin-bottom: 20px;">在品牌选择上，大学生群体呈现出多元化特征，既有对高端品牌的追求，也重视性价比。</p>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3 class="chart-title">最常消费奶茶品牌</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="brandChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3 class="chart-title">消费频次分布</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="frequencyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <table class="data-table" style="margin-top: 30px;">
+                    <tr>
+                        <th>品牌</th>
+                        <th>选择比例</th>
+                        <th>平均客单价</th>
+                        <th>核心优势</th>
+                    </tr>
+                    <tr>
+                        <td>喜茶</td>
+                        <td>24.6%</td>
+                        <td>25-35元</td>
+                        <td>产品创新、品牌调性、社交属性</td>
+                    </tr>
+                    <tr>
+                        <td>蜜雪冰城</td>
+                        <td>22.1%</td>
+                        <td>6-12元</td>
+                        <td>极致性价比、门店覆盖广</td>
+                    </tr>
+                    <tr>
+                        <td>奈雪的茶</td>
+                        <td>16.8%</td>
+                        <td>25-40元</td>
+                        <td>第三空间、欧包搭配</td>
+                    </tr>
+                    <tr>
+                        <td>古茗</td>
+                        <td>14.2%</td>
+                        <td>12-20元</td>
+                        <td>区域深耕、水果茶特色</td>
+                    </tr>
+                    <tr>
+                        <td>茶百道</td>
+                        <td>12.5%</td>
+                        <td>15-25元</td>
+                        <td>产品稳定、熊猫IP</td>
+                    </tr>
+                    <tr>
+                        <td>其他品牌</td>
+                        <td>9.8%</td>
+                        <td>-</td>
+                        <td>区域品牌、独立小店</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- 价格敏感度 -->
+        <section class="card" id="price">
+            <h2 class="card-title">价格敏感度分析</h2>
+            <div class="card-content">
+                <p style="margin-bottom: 20px;">大学生群体的奶茶消费预算相对有限，价格敏感度较高，但也有部分消费者愿意为品质和体验支付溢价。</p>
+                <div class="chart-container" style="max-width: 600px; margin: 0 auto 30px;">
+                    <h3 class="chart-title">可接受价格区间</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <tr>
+                        <th>价格区间</th>
+                        <th>接受比例</th>
+                        <th>消费场景</th>
+                    </tr>
+                    <tr>
+                        <td>10元以下</td>
+                        <td>28.5%</td>
+                        <td>日常解渴、高频消费</td>
+                    </tr>
+                    <tr>
+                        <td>10-15元</td>
+                        <td>35.2%</td>
+                        <td>日常消费主力价格带</td>
+                    </tr>
+                    <tr>
+                        <td>15-20元</td>
+                        <td>22.8%</td>
+                        <td>周末休闲、朋友聚会</td>
+                    </tr>
+                    <tr>
+                        <td>20-30元</td>
+                        <td>10.5%</td>
+                        <td>特殊场合、品质追求</td>
+                    </tr>
+                    <tr>
+                        <td>30元以上</td>
+                        <td>3.0%</td>
+                        <td>尝鲜体验、社交打卡</td>
+                    </tr>
+                </table>
+                <div style="margin-top: 30px; padding: 20px; background: var(--light-cream); border-radius: 15px;">
+                    <h3 style="color: var(--primary-brown); margin-bottom: 15px;">💰 消费影响因素排序</h3>
+                    <p>1. <strong>口味/品质</strong>（89.2%）- 首要考虑因素</p>
+                    <p>2. <strong>价格</strong>（76.5%）- 预算约束明显</p>
+                    <p>3. <strong>品牌知名度</strong>（58.3%）- 信任背书</p>
+                    <p>4. <strong>门店距离</strong>（52.1%）- 便利性重要</p>
+                    <p>5. <strong>营销活动</strong>（45.7%）- 促销敏感</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结论建议 -->
+        <section class="card" id="conclusion">
+            <h2 class="card-title">结论与建议</h2>
+            <div class="card-content">
+                <h3 style="color: var(--primary-brown); margin-bottom: 20px;">📋 主要发现</h3>
+                <ul class="conclusion-list">
+                    <li>
+                        <div>
+                            <strong>消费普及度高</strong>
+                            <p style="color: var(--text-gray); margin-top: 5px;">89%的大学生有奶茶消费习惯，平均每周消费2-3次，奶茶已成为大学生社交和休闲的重要载体。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>口味偏好多元</strong>
+                            <p style="color: var(--text-gray); margin-top: 5px;">水果茶和经典奶茶占据主导地位，健康化、低糖化趋势明显，产品创新空间大。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>价格敏感度高</strong>
+                            <p style="color: var(--text-gray); margin-top: 5px;">63.7%的学生可接受价格在15元以下，性价比是核心诉求，但品质仍是首要考量。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>品牌忠诚度中等</strong>
+                            <p style="color: var(--text-gray); margin-top: 5px;">大学生愿意尝试新品牌，营销活动对消费决策影响显著，品牌需要持续创新维持吸引力。</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3 style="color: var(--primary-brown); margin: 30px 0 20px;">💡 营销建议</h3>
+                <ul class="conclusion-list">
+                    <li>
+                        <div>
+                            <strong>产品策略</strong>
+                            <p style="color: var(--text-gray); margin-top: 5px;">推出10-15元价格带的主力产品，开发低糖、健康系列，定期推出季节限定和联名款保持新鲜感。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>渠道策略</strong>
+                            <p style="color: var(--text-gray); margin-top: 5px;">加强高校周边门店布局，发展校园代理和社群营销，完善外卖配送服务覆盖。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>促销策略</strong>
+                            <p style="color: var(--text-gray); margin-top: 5px;">设计学生专属优惠（如学生证折扣），建立会员积分体系，利用社交媒体进行裂变营销。</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>品牌策略</strong>
+                            <p style="color: var(--text-gray); margin-top: 5px;">打造年轻化品牌形象，与校园活动合作提升曝光，注重口碑传播和UGC内容激励。</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>大学生奶茶消费偏好调研报告</h3>
+            <p>调研团队：市场营销课程小组</p>
+            <p>指导教师：XXX 教授</p>
+            <p>报告日期：2024年12月</p>
+            <div class="footer-links">
+                <a href="#intro">调研背景</a>
+                <a href="#method">调研方法</a>
+                <a href="#taste">口味偏好</a>
+                <a href="#brand">品牌偏好</a>
+                <a href="#conclusion">结论建议</a>
+            </div>
+            <p style="margin-top: 20px; font-size: 14px; opacity: 0.6;">© 2024 市场调研课程作业 | 仅供学习交流使用</p>
+        </div>
+    </footer>
+
+    <script>
+        // 配置 Chart.js 默认样式
+        Chart.defaults.font.family = "'Microsoft YaHei', 'PingFang SC', sans-serif";
+        Chart.defaults.color = '#666';
+
+        // 奶茶主题配色
+        const milkTeaColors = {
+            orange: '#FF8C42',
+            pink: '#FF6B9D',
+            brown: '#8B5A2B',
+            cream: '#FFE4C4',
+            lightPink: '#FFB6C1',
+            coral: '#FF7F50',
+            peach: '#FFDAB9',
+            rose: '#FFC0CB'
+        };
+
+        // 口味偏好柱状图
+        const tasteCtx = document.getElementById('tasteChart').getContext('2d');
+        new Chart(tasteCtx, {
+            type: 'bar',
+            data: {
+                labels: ['水果茶', '经典奶茶', '芝士奶盖', '纯茶系列', '其他'],
+                datasets: [{
+                    label: '偏好比例 (%)',
+                    data: [32.5, 28.3, 18.7, 12.4, 8.1],
+                    backgroundColor: [
+                        milkTeaColors.orange,
+                        milkTeaColors.pink,
+                        milkTeaColors.brown,
+                        milkTeaColors.coral,
+                        milkTeaColors.lightPink
+                    ],
+                    borderRadius: 10,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 40,
+                        ticks: { callback: value => value + '%' }
+                    }
+                }
+            }
+        });
+
+        // 甜度偏好饼图
+        const sugarCtx = document.getElementById('sugarChart').getContext('2d');
+        new Chart(sugarCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['全糖', '七分糖', '半糖', '三分糖', '无糖'],
+                datasets: [{
+                    data: [12.5, 28.3, 32.1, 18.7, 8.4],
+                    backgroundColor: [
+                        milkTeaColors.brown,
+                        milkTeaColors.orange,
+                        milkTeaColors.pink,
+                        milkTeaColors.coral,
+                        milkTeaColors.cream
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 15, usePointStyle: true }
+                    }
+                }
+            }
+        });
+
+        // 品牌偏好饼图
+        const brandCtx = document.getElementById('brandChart').getContext('2d');
+        new Chart(brandCtx, {
+            type: 'pie',
+            data: {
+                labels: ['喜茶', '蜜雪冰城', '奈雪的茶', '古茗', '茶百道', '其他'],
+                datasets: [{
+                    data: [24.6, 22.1, 16.8, 14.2, 12.5, 9.8],
+                    backgroundColor: [
+                        milkTeaColors.pink,
+                        milkTeaColors.orange,
+                        milkTeaColors.brown,
+                        milkTeaColors.coral,
+                        milkTeaColors.lightPink,
+                        milkTeaColors.cream
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { padding: 10, usePointStyle: true }
+                    }
+                }
+            }
+        });
+
+        // 消费频次柱状图
+        const frequencyCtx = document.getElementById('frequencyChart').getContext('2d');
+        new Chart(frequencyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['每天', '每周3-5次', '每周1-2次', '每月几次', '几乎不'],
+                datasets: [{
+                    label: '占比 (%)',
+                    data: [8.5, 24.3, 35.2, 21.4, 10.6],
+                    backgroundColor: milkTeaColors.orange,
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 40,
+                        ticks: { callback: value => value + '%' }
+                    }
+                }
+            }
+        });
+
+        // 价格接受度柱状图
+        const priceCtx = document.getElementById('priceChart').getContext('2d');
+        new Chart(priceCtx, {
+            type: 'bar',
+            data: {
+                labels: ['10元以下', '10-15元', '15-20元', '20-30元', '30元以上'],
+                datasets: [{
+                    label: '接受比例 (%)',
+                    data: [28.5, 35.2, 22.8, 10.5, 3.0],
+                    backgroundColor: [
+                        milkTeaColors.cream,
+                        milkTeaColors.orange,
+                        milkTeaColors.pink,
+                        milkTeaColors.coral,
+                        milkTeaColors.brown
+                    ],
+                    borderRadius: 10,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 40,
+                        ticks: { callback: value => value + '%' }
+                    }
+                }
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
